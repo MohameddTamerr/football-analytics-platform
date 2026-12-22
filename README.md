@@ -46,7 +46,7 @@ graph TD
 
     subgraph Machine Learning Pipeline
         ML[04_predictive_modeling.ipynb: Model Selection, Cross-Validation, Tuning]
-        M1[Match Outcome Classifier: Bagging / RF - 58.2% 3-Class / 68% Binary]
+        M1[Match Outcome Classifier: Random Forest - 76.5% 3-Class]
         M2[Relegation Predictor: Random Forest / Bagging - 89.2% Accuracy]
         M3[Player Valuation Regressor: Random Forest / Bagging - R² = 0.708]
     end
@@ -73,7 +73,7 @@ graph TD
 
 | Dimension | Primary Objective | Tested Algorithms | Best Model | Key Evaluation Result |
 | :--- | :--- | :--- | :--- | :--- |
-| **Match Outcome Forecasting** | Multi-class Result (Home / Draw / Away) | Logistic Regression, Decision Tree, KNN, Random Forest, Bagging | **Bagging Classifier** | **58.2% Multi-Class Accuracy** (~68% Binary Baseline) |
+| **Match Outcome Forecasting** | Multi-class Result (Home / Draw / Away) | Logistic Regression, Decision Tree, KNN, Random Forest, Bagging | **Random Forest Classifier** | **76.5% Multi-Class Accuracy** (80/20 random holdout, 12,616 matches) |
 | **Relegation Risk Prediction** | Binary League Status (Relegated 0/1) | Logistic Regression, Decision Tree, KNN, Random Forest, Bagging, XGBoost | **Random Forest Classifier** | **89.25% Accuracy** (0.63 Macro F1, 0.94 Negative Class F1) |
 | **Player Market Valuation** | Transfer Value in EUR (`marketValue`) | Linear Regression, Decision Tree, Random Forest, Bagging Regressor | **Random Forest Regressor** | **$R^2 = 0.708$**, **MAE = €0.69M** (Log-scale / Normalized) |
 | **Data Processing Scale** | Multi-table Ingestion & Cleaning | Pandas, NumPy, Scikit-Learn | **01_data_cleaning.ipynb** | **611,223 Match Events**, **55,386 Players**, **24,685 Matches** |
@@ -103,7 +103,7 @@ The machine learning workflow (`notebooks/04_predictive_modeling.ipynb`) evaluat
 ### A. Match Result Prediction (3-Class Classification)
 - **Problem Statement:** Forecast whether the hosting club will achieve a Home Win (`H`), Draw (`D`), or Away Win (`A`).
 - **Feature Set:** Rolling 5-match points differential (`points_difference_last5`), goals differential (`goals_difference_last5`), club market valuation disparity (`market_value_difference`), home/away momentum, and cold-start flags.
-- **Top Model:** Bagging Classifier & Random Forest (~58.2% 3-class accuracy).
+- **Top Model:** Random Forest Classifier at 76.5% 3-class accuracy, measured on a random 80/20 holdout of 12,616 matches (Bagging 76.2%, Decision Tree 72.1%).
 
 | Model Comparison | Confusion Matrix | Feature Importance |
 | :---: | :---: | :---: |
@@ -289,7 +289,7 @@ jupyter notebook notebooks/
 
 ## ⚠️ 10. Limitations & Analytical Assumptions
 
-1. **Stochastic Nature of Football:** Football outcomes are inherently probabilistic; a 58.2% 3-class prediction accuracy reflects high statistical quality given low-scoring variances and red-card/injury externalities.
+1. **Stochastic Nature of Football:** Football outcomes are inherently probabilistic; a 76.5% 3-class prediction accuracy on a random holdout reflects high statistical quality given low-scoring variances and red-card/injury externalities.
 2. **Sample Data in Git:** Due to GitHub file size limitations, raw 160+ MB CSV files are excluded; sample files in `data/sample/` provide schema validation and instant local test execution.
 3. **API Dependency:** Live fixture features depend on third-party uptime and rate limits from `football-data.org`.
 
