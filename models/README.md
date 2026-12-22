@@ -8,8 +8,8 @@ This directory contains trained model artifacts, feature encoders, and preproces
 
 | Task | Target Variable | Recommended Algorithm | Key Evaluation Metric | Model Artifact | Size |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Match Outcome Prediction** | `result` (Home Win / Draw / Away Win) | **Bagging Classifier (Decision Trees)** | **58.2% (3-Class)** / **68.0% (Binary)** | `mr_bag.pkl` | ~18.8 MB (Compressed) |
-| **Match Outcome (Alternative)** | `result` (Home Win / Draw / Away Win) | **Decision Tree Classifier** | 56.4% Multi-class Accuracy | `mr_dt.pkl` | ~1.6 MB |
+| **Match Outcome Prediction** | `result` (Home Win / Draw / Away Win) | **Bagging Classifier (Decision Trees)** — shipped artifact; **Random Forest scored highest (76.5%)** | **76.2% (3-Class)**, 80/20 random holdout of 12,616 matches | `mr_bag.pkl` | ~18.8 MB (Compressed) |
+| **Match Outcome (Alternative)** | `result` (Home Win / Draw / Away Win) | **Decision Tree Classifier** | 72.1% Multi-class Accuracy | `mr_dt.pkl` | ~1.6 MB |
 | **Relegation Risk Prediction** | `is_relegated` (0 / 1) | **Random Forest Classifier** | **89.25% Accuracy** (0.63 Macro F1) | `rel_rf.pkl` | ~1.6 MB |
 | **Relegation (Alternative)** | `is_relegated` (0 / 1) | **Bagging Classifier** | 89.25% Accuracy | `rel_bag.pkl` | ~1.5 MB |
 | **Player Valuation (Lightweight)**| `marketValue` (EUR) | **Decision Tree Regressor** | **$R^2 = 0.503$**, MAE: 0.85M | `pmv_dt.pkl` | ~4.4 MB |
